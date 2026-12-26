@@ -1,0 +1,629 @@
+/* ==========================================================================
+   VEXIL // 97 — Authentic Vintage Walnut CRT Television Cabinet
+   No settings UI. Pure late-70s / 80s solid-state wood-grain TV craftsmanship.
+   ========================================================================== */
+
+:root {
+  --room-top: #090a0d;
+  --room-mid: #101218;
+  --table-top: #181412;
+  --table-front: #0c0a09;
+
+  --wood-light: #7c4c2c;
+  --wood-mid: #5a341c;
+  --wood-dark: #381e0f;
+  --wood-edge: #93613c;
+
+  --abs-hi: #2a2c31;
+  --abs-mid: #1d1f23;
+  --abs-dark: #101114;
+
+  --brass: #d5b47c;
+  --amber-lamp: #ff8c38;
+  --red-power: #c9382a;
+  --glow-rgb: 56, 242, 196;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--room-top);
+  color: #e6dfd5;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Vazirmatn", Tahoma, sans-serif;
+  user-select: none;
+}
+
+/* Dark moody room backdrop + wooden shelf catching live CRT phosphor bounce */
+.room-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 42%, #191d24 0%, var(--room-mid) 52%, var(--room-top) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wall-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 52% 46% at 45% 44%,
+    rgba(var(--glow-rgb), 0.16) 0%,
+    rgba(var(--glow-rgb), 0.05) 45%,
+    transparent 76%
+  );
+  transition: background 0.9s ease;
+}
+
+.table-surface {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  height: 16vh;
+  min-height: 76px;
+  background:
+    linear-gradient(180deg, #271f1a 0%, var(--table-top) 16%, var(--table-front) 100%);
+  border-top: 1px solid rgba(255, 224, 190, 0.09);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.table-bounce {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 38% 68% at 46% 6%,
+    rgba(var(--glow-rgb), 0.22) 0%,
+    rgba(var(--glow-rgb), 0.06) 45%,
+    transparent 78%
+  );
+  transition: background 0.9s ease;
+}
+
+/* Main stage centering the TV squarely on the shelf */
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px 18px;
+  gap: 14px;
+}
+
+.tv-assembly {
+  position: relative;
+  width: min(94vw, calc((100vh - 122px) * 1.62), 980px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Vintage chrome telescoping rabbit-ears antenna */
+.antenna {
+  position: relative;
+  width: 160px;
+  height: 36px;
+  margin-bottom: -8px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ant-base {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 11px;
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(180deg, #4b4e54 0%, #1b1c20 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+}
+
+.ant-rod {
+  position: absolute;
+  bottom: 6px;
+  width: 3px;
+  height: 58px;
+  background: linear-gradient(90deg, #5d6168 0%, #edf1f6 42%, #727780 78%, #35383e 100%);
+  border-radius: 2px;
+  transform-origin: bottom center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.ant-left {
+  left: calc(50% - 9px);
+  transform: rotate(-56deg);
+}
+
+.ant-right {
+  right: calc(50% - 9px);
+  transform: rotate(52deg);
+}
+
+.ant-tip {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #7e848f 75%);
+}
+
+/* Walnut Wood-Grain Television Cabinet */
+.tv-cabinet {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 18px 18px 20px;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 10%, var(--wood-dark) 100%);
+  border: 1px solid rgba(255, 210, 170, 0.22);
+  box-shadow:
+    0 34px 70px -10px rgba(0, 0, 0, 0.88),
+    0 10px 26px rgba(0, 0, 0, 0.72),
+    0 2px 0 rgba(255, 224, 185, 0.34) inset,
+    0 -3px 6px rgba(0, 0, 0, 0.75) inset,
+    6px 0 12px -6px rgba(0, 0, 0, 0.65) inset,
+    -6px 0 12px -6px rgba(0, 0, 0, 0.65) inset;
+  overflow: hidden;
+}
+
+/* Layered realistic horizontal walnut wood-grain fibers */
+.wood-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background:
+    repeating-linear-gradient(
+      178deg,
+      rgba(22, 10, 4, 0.36) 0px,
+      rgba(22, 10, 4, 0.08) 2px,
+      transparent 4px,
+      rgba(166, 108, 66, 0.14) 7px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      181deg,
+      transparent 0px,
+      rgba(28, 12, 4, 0.22) 3px,
+      transparent 9px,
+      rgba(120, 70, 36, 0.12) 15px,
+      transparent 22px
+    ),
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 200, 145, 0.16), transparent 60%);
+}
+
+/* Recessed Charcoal Molded ABS Front Faceplate */
+.tv-face {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(118px, 17%, 158px);
+  gap: 14px;
+  padding: 12px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #25272c 0%, var(--abs-mid) 22%, #131417 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.85) inset,
+    0 1px 0 rgba(255, 224, 185, 0.18),
+    0 0 0 2px rgba(14, 7, 3, 0.9);
+}
+
+/* Left Bay: Deep CRT Tube Surround */
+.tube-bay {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tube-bezel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: calc(100vh - 190px);
+  padding: 10px;
+  border-radius: 22px / 20px;
+  background: linear-gradient(160deg, #0d0e10 0%, #050507 55%, #16181c 100%);
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.95) inset,
+    0 -2px 6px rgba(255, 255, 255, 0.04) inset,
+    0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px #050507;
+}
+
+.tube-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px / 22px;
+  overflow: hidden;
+  background: #06070a;
+  box-shadow:
+    0 0 42px rgba(var(--glow-rgb), 0.18),
+    0 0 14px rgba(0, 0, 0, 0.95);
+}
+
+.crt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Curved dome glass sheen & heavy rubber shadow collar */
+.glass-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 64% 38% at 24% 12%, rgba(255, 255, 255, 0.09) 0%, transparent 65%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.045) 0%, transparent 32%, transparent 78%, rgba(255, 255, 255, 0.025) 100%);
+}
+
+.glass-collar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.72),
+    inset 0 0 22px rgba(0, 0, 0, 0.75);
+}
+
+/* Molded vintage faceplate typography below the screen */
+.bezel-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 12px;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: rgba(213, 180, 124, 0.62);
+}
+
+.emblem-sub {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: rgba(190, 194, 204, 0.36);
+}
+
+/* Right Bay: Authentic Vertical Hardware Panel */
+.control-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 10px 10px;
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, #1b1d22 0%, #24262b 12%, #1d1f24 100%);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.6) inset,
+    -2px 0 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Classic backlit amber RF Channel 03 window */
+.channel-box {
+  padding: 5px;
+  border-radius: 6px;
+  background: #0c0d10;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8) inset;
+}
+
+.channel-window {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #2b1708 0%, #1d0f05 100%);
+  box-shadow: 0 0 12px rgba(255, 130, 42, 0.2) inset;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+.ch-tag {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 175, 102, 0.65);
+}
+
+.ch-num {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ff9c42;
+  text-shadow: 0 0 10px rgba(255, 138, 42, 0.72);
+}
+
+/* Sculpted knurled metallic rotary dials */
+.dial-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.rotary-dial {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.dial-cap {
+  position: relative;
+  width: clamp(46px, 5.2vw, 60px);
+  height: clamp(46px, 5.2vw, 60px);
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      #141519 0deg 6deg,
+      #343840 6deg 12deg
+    );
+  box-shadow:
+    0 8px 14px rgba(0, 0, 0, 0.78),
+    0 2px 3px rgba(255, 255, 255, 0.14) inset,
+    0 0 0 2px #0b0c0e;
+  display: grid;
+  place-items: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dial-cap::before {
+  content: "";
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #e4e6ec 0%, #999fa9 38%, #474b54 88%);
+  box-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.5) inset,
+    0 -2px 4px rgba(0, 0, 0, 0.65) inset;
+}
+
+.dial-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 3px;
+  height: 11px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: #14161a;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.25);
+}
+
+.rotary-dial:hover .dial-cap {
+  transform: rotate(18deg);
+}
+
+.rotary-dial:active .dial-cap {
+  transform: rotate(36deg) scale(0.97);
+}
+
+.dial-cap.muted {
+  transform: rotate(-115deg);
+}
+
+.dial-plate {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(213, 180, 124, 0.72);
+}
+
+/* Horizontal slatted TV speaker grille */
+.speaker-grille {
+  flex: 1;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border-radius: 4px;
+  background: #0e0f12;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) inset;
+}
+
+.speaker-grille span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #050506 0%, #1a1b1f 50%, #050506 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Physical square Power push-button, warm lamp & brushed brass brand plate */
+.tv-power-bay {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: stretch;
+}
+
+.power-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.lamp {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #331914;
+  box-shadow: 0 0 0 2px #0b0c0e, 0 1px 2px rgba(255, 255, 255, 0.14);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lamp.led-on {
+  background: radial-gradient(circle at 35% 32%, #ffd79e 0%, #ff7a29 48%, #9c2410 100%);
+  box-shadow:
+    0 0 0 2px #0b0c0e,
+    0 0 10px rgba(255, 112, 36, 0.9),
+    0 0 22px rgba(255, 86, 20, 0.45);
+}
+
+.power-push {
+  width: 34px;
+  height: 22px;
+  border: 1px solid #09090b;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #9d291f 0%, #6e1a13 100%);
+  padding: 2px;
+  cursor: pointer;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 190, 170, 0.35) inset;
+  transition: transform 0.08s ease;
+}
+
+.push-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #d14334 0%, var(--red-power) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+}
+
+.power-push:active {
+  transform: translateY(1.5px);
+}
+
+/* Embossed brushed-brass nameplate */
+.brand-badge {
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e0c38e 0%, #b8945c 48%, #8f6e3d 100%);
+  color: #211508;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Rubberized TV feet sitting on the desk shelf */
+.tv-feet {
+  width: 82%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+}
+
+.foot {
+  width: 56px;
+  height: 10px;
+  border-radius: 2px 2px 6px 6px;
+  background: linear-gradient(180deg, #1b1a1c 0%, #09090b 100%);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.9);
+}
+
+/* Whisper-quiet control guide resting softly on the studio desk */
+.desk-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(214, 206, 196, 0.48);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.desk-hint b {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(235, 224, 208, 0.78);
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 240, 220, 0.055);
+  border: 1px solid rgba(255, 240, 220, 0.09);
+}
+
+.desk-hint i {
+  font-style: normal;
+  color: rgba(214, 206, 196, 0.25);
+}
+
+.desk-copy {
+  color: rgba(213, 180, 124, 0.62);
+  text-decoration: none;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  transition: color 0.15s ease;
+}
+
+.desk-copy:hover {
+  color: rgba(245, 214, 160, 0.95);
+}
+
+@media (max-width: 720px) {
+  .stage {
+    padding: 14px 10px;
+    gap: 10px;
+  }
+  .tv-cabinet {
+    padding: 11px 11px 13px;
+  }
+  .tv-face {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 9px;
+  }
+  .control-column {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 10px;
+  }
+  .dial-stack {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .speaker-grille {
+    display: none;
+  }
+  .tv-power-bay {
+    min-width: 78px;
+  }
+  .antenna {
+    display: none;
+  }
+}
